@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BST Traversal - Analisis Kompleksitas Algoritma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loading"><div class="spinner"></div> Memuat dataset…</div>
+
+  <header>
+    <h1>BST Traversal - Analisis Kompleksitas Algoritma</h1>
+    <p>Perbandingan Traversal Iteratif vs Rekursif pada Binary Search Tree</p>
+  </header>
+
+  <main class="container">
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="value" id="totalStudents">-</div>
+        <div class="label">Total Mahasiswa</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="avgScore">-</div>
+        <div class="label">Rata-rata Nilai</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="minScore">-</div>
+        <div class="label">Nilai Minimum</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="maxScore">-</div>
+        <div class="label">Nilai Maksimum</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-comparison">Perbandingan Traversal</button>
+      <button class="tab-btn" data-tab="tab-data">Data Mahasiswa</button>
+      <button class="tab-btn" data-tab="tab-search">Pencarian Rentang Nilai</button>
+      <button class="tab-btn" data-tab="tab-about">Tentang</button>
+    </div>
+
+    <!-- Tab: Comparison -->
+    <div id="tab-comparison" class="tab-content active">
+      <div class="card">
+        <h3>Pengaturan Benchmark</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="traversalType">Jenis Traversal</label>
+            <select id="traversalType">
+              <option value="inorder">Inorder</option>
+              <option value="preorder">Preorder</option>
+              <option value="postorder">Postorder</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputSizes">Ukuran Input (pisahkan dengan koma)</label>
+            <input type="text" id="inputSizes" value="10, 50, 100, 200, 500, 1000" placeholder="contoh: 10, 50, 100, 500, 1000">
+          </div>
+        </div>
+        <button class="btn" id="runBtn">Jalankan Perbandingan</button>
+      </div>
+
+      <div id="resultTable"></div>
+
+      <div id="chartContainer" class="card">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Hasil Traversal (data terurut)</h3>
+        <div id="traversalOutput"><p class="empty-msg">Jalankan perbandingan untuk melihat hasil traversal.</p></div>
+      </div>
+    </div>
+
+    <!-- Tab: Data -->
+    <div id="tab-data" class="tab-content">
+      <div class="card">
+        <h3>Dataset Mahasiswa</h3>
+        <p style="margin-bottom:12px;font-size:.9rem;color:var(--text-secondary)">
+          Nilai akhir dihitung dari rata-rata skor Math, Reading, dan Writing.
+        </p>
+        <div id="dataPreview"></div>
+      </div>
+    </div>
+
+    <!-- Tab: Search -->
+    <div id="tab-search" class="tab-content">
+      <div class="card">
+        <h3>Pencarian Mahasiswa dalam Rentang Nilai</h3>
+        <p style="margin-bottom:14px;font-size:.9rem;color:var(--text-secondary)">
+          Cari mahasiswa berdasarkan rentang nilai akhir menggunakan BST range search dengan pruning.
+        </p>
+        <div class="search-row">
+          <div class="form-group">
+            <label for="searchLow">Nilai Minimum</label>
+            <input type="number" id="searchLow" value="70" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="searchHigh">Nilai Maksimum</label>
+            <input type="number" id="searchHigh" value="90" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="searchMethod">Metode</label>
+            <select id="searchMethod">
+              <option value="iterative">Iteratif</option>
+              <option value="recursive">Rekursif</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex:0">
+            <label>&nbsp;</label>
+            <button class="btn btn-search" id="searchBtn">Cari</button>
+          </div>
+        </div>
+        <p id="searchInfo"></p>
+        <div id="searchResult"></div>
+      </div>
+
+      <div class="card">
+        <h3>Perbandingan Running Time — Pencarian Rentang</h3>
+        <p style="margin-bottom:14px;font-size:.9rem;color:var(--text-secondary)">
+          Bandingkan waktu pencarian rentang nilai antara metode iteratif dan rekursif pada berbagai ukuran input.
+        </p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="searchBenchLow">Nilai Minimum</label>
+            <input type="number" id="searchBenchLow" value="60" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="searchBenchHigh">Nilai Maksimum</label>
+            <input type="number" id="searchBenchHigh" value="80" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="searchInputSizes">Ukuran Input (pisahkan dengan koma)</label>
+            <input type="text" id="searchInputSizes" value="10, 50, 100, 200, 500, 1000">
+          </div>
+        </div>
+        <button class="btn" id="runSearchBenchBtn">Jalankan Perbandingan</button>
+      </div>
+
+      <div id="searchBenchTable"></div>
+
+      <div id="searchChartContainer" class="card" style="display:none">
+        <canvas id="searchChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Tab: About -->
+    <div id="tab-about" class="tab-content">
+      <div class="card about-section">
+        <h3>Tentang Aplikasi</h3>
+        <p>
+          Aplikasi ini membandingkan performa algoritma <strong>traversal pohon biner (Binary Search Tree)</strong>
+          dalam versi <strong>iteratif</strong> dan <strong>rekursif</strong>, menggunakan dataset
+          <em>Students Performance in Exams</em> dari Kaggle.
+        </p>
+        <p><strong>Studi Kasus:</strong> Menyusun data mahasiswa ke dalam BST berdasarkan nilai akhir
+        untuk mempercepat pencarian mahasiswa dalam rentang nilai tertentu.</p>
+
+        <h3 style="margin-top:18px">Algoritma yang Digunakan</h3>
+        <ul>
+          <li><strong>Inorder Traversal</strong> — mengunjungi node kiri, root, kanan (menghasilkan data terurut ascending)</li>
+          <li><strong>Preorder Traversal</strong> — mengunjungi root, kiri, kanan</li>
+          <li><strong>Postorder Traversal</strong> — mengunjungi kiri, kanan, root</li>
+          <li><strong>Range Search (Pencarian Rentang)</strong> — mencari data dalam rentang [low, high] dengan pruning pada BST</li>
+        </ul>
+
+        <h3 style="margin-top:18px">Kompleksitas Waktu</h3>
+        <p><strong>Traversal:</strong> Baik versi iteratif maupun rekursif memiliki kompleksitas waktu <strong>O(n)</strong>,
+        karena setiap node pada BST dikunjungi tepat satu kali. Perbedaan running time yang diamati
+        berasal dari overhead pemanggilan fungsi (rekursif) vs overhead manajemen stack eksplisit (iteratif).</p>
+        <p><strong>Pencarian Rentang (Range Search):</strong> Dengan pemangkasan (pruning), kompleksitas waktu adalah
+        <strong>O(log n + k)</strong> pada BST seimbang, di mana k = jumlah data dalam rentang.
+        Ini jauh lebih efisien daripada traversal penuh O(n) untuk rentang yang sempit.</p>
+
+        <h3 style="margin-top:18px">Teknologi</h3>
+        <ul>
+          <li>HTML, CSS, JavaScript (Vanilla)</li>
+          <li>Chart.js untuk visualisasi grafik</li>
+        </ul>
+
+        <h3 style="margin-top:18px">Dataset</h3>
+        <p>
+          <strong>Students Performance in Exams</strong> — 1.000 data mahasiswa dengan atribut gender,
+          etnis, pendidikan orang tua, jenis lunch, test preparation, serta skor math, reading, dan writing.
+          Nilai akhir dihitung sebagai rata-rata ketiga skor.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Tugas Besar Analisis Kompleksitas Algoritma — Semester Ganjil 2026/2027 - M. Pasya Alfaridzi & Muhammad Beryl Alczarreich
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
